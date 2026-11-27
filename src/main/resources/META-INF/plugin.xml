@@ -1,12 +1,15 @@
 <idea-plugin>
-    <id>org.flowdigger.xir</id>
-    <name>XIR</name>
-    <vendor url="https://github.com/flowdigger">Flowdigger</vendor>
-    <description>Syntax highlighting and structural diagnostics for XIR files.</description>
+    <id>xir-flowdigger</id>
+    <name>Flowdigger XIR</name>
+    <vendor url="https://github.com/flowdigger/xir-intellij">Jurgen Hildebrand</vendor>
+    <description><![CDATA[
+        Syntax highlighting and structural diagnostics for XIR files.
+        <br/>See <a href="https://github.com/flowdigger/xir-intellij">the project on GitHub</a>.
+    ]]></description>
     <depends>com.intellij.modules.platform</depends>
     <extensions defaultExtensionNs="com.intellij">
         <fileType name="XIR" language="XIR" implementationClass="org.flowdigger.xir.intellij.XirFileType"
-                  fieldName="INSTANCE" extensions="xir"/>
+                  fieldName="INSTANCE" extensions="xir" patterns="*.xir.txt"/>
         <lang.parserDefinition language="XIR" implementationClass="org.flowdigger.xir.intellij.XirParserDefinition"/>
         <lang.syntaxHighlighterFactory language="XIR" implementationClass="org.flowdigger.xir.intellij.XirSyntaxHighlighterFactory"/>
         <annotator language="XIR" implementationClass="org.flowdigger.xir.intellij.XirAnnotator"/>

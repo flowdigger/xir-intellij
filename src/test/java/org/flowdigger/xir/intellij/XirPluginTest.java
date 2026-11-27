@@ -35,6 +35,9 @@ public class XirPluginTest extends BasePlatformTestCase {
 
     public void testFileTypeAndContextRoles() {
         assertSame(XirFileType.INSTANCE, FileTypeManager.getInstance().getFileTypeByFileName("test.xir"));
+        assertSame(XirFileType.INSTANCE, FileTypeManager.getInstance().getFileTypeByFileName("test.xir.txt"));
+        assertNotSame(XirFileType.INSTANCE, FileTypeManager.getInstance().getFileTypeByFileName("test.txt"));
+        assertNotSame(XirFileType.INSTANCE, FileTypeManager.getInstance().getFileTypeByFileName("test.xir.txt.bak"));
         PsiFile file = myFixture.configureByText("roles.xir",
                 "(ns:root {id \"1\"} {name \"value\" nested [1 {x 2}]} (child {attr yes}))");
         assertEmpty(PsiTreeUtil.findChildrenOfType(file, PsiErrorElement.class));
@@ -42,6 +45,18 @@ public class XirPluginTest extends BasePlatformTestCase {
         assertEquals(List.of("id", "attr"), texts(file, XirTypes.ATTRIBUTE_NAME));
         assertEquals(List.of("\"1\"", "yes"), texts(file, XirTypes.ATTRIBUTE_VALUE));
         assertEquals(List.of("name", "nested", "x"), texts(file, XirTypes.MAP_KEY));
+    }
+
+    public void testCompoundSuffixHighlightingAndDiagnostics() {
+        PsiFile file = myFixture.configureByText("highlight.xir.txt", "(root {id \"1\"} [2)");
+        assertSame(XirFileType.INSTANCE, file.getFileType());
+        assertTrue(PsiTreeUtil.findChildrenOfType(file, PsiErrorElement.class).stream()
+                .anyMatch(error -> error.getErrorDescription().equals("Expected ']'")));
+        List<HighlightInfo> highlights = myFixture.doHighlighting();
+        assertTrue(highlights.stream().anyMatch(info -> info.forcedTextAttributesKey == XirSyntaxHighlighter.TAG));
+        assertTrue(highlights.stream().anyMatch(info -> info.forcedTextAttributesKey == XirSyntaxHighlighter.ATTRIBUTE));
+        assertTrue(highlights.stream().anyMatch(info -> info.forcedTextAttributesKey == XirSyntaxHighlighter.VALUE));
+        assertTrue(highlights.stream().anyMatch(info -> info.getSeverity() == HighlightSeverity.ERROR));
     }
 
     public void testInvalidAndIncompleteForms() {

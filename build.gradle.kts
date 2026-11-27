@@ -4,7 +4,7 @@ plugins {
 }
 
 group = "org.flowdigger"
-version = "0.1.0"
+version = "1.0.0"
 
 repositories {
     mavenCentral()
@@ -21,6 +21,15 @@ dependencies {
 
 java {
     toolchain.languageVersion = JavaLanguageVersion.of(21)
+}
+
+tasks.named<Zip>("buildPlugin") {
+    archiveFileName = "xir-flowdigger.zip"
+}
+
+tasks.test {
+    dependsOn(tasks.named("buildPlugin"))
+    systemProperty("xir.plugin.archive", layout.buildDirectory.file("distributions/xir-flowdigger.zip").get().asFile)
 }
 
 intellijPlatform {

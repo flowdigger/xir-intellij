@@ -1,6 +1,8 @@
-# XIR IntelliJ plugin
+# Flowdigger XIR IntelliJ plugin
 
-Adds `.xir` file recognition, XML-inspired syntax coloring, and structural diagnostics to IntelliJ Platform IDEs. The plugin targets IntelliJ Platform 2024.3 and newer.
+![img.png](img.png)
+
+By Jurgen Hildebrand. Adds `.xir` and `.xir.txt` file recognition, XML-inspired syntax coloring, and structural diagnostics to IntelliJ Platform IDEs. The plugin targets IntelliJ Platform 2024.3 and newer.
 
 Element names, namespace prefixes, attributes, values, delimiters, comments, processing instructions, and map keys have configurable colors. XML-related colors inherit from the active XML editor scheme; other colors inherit from platform defaults. Change them under **Settings | Editor | Color Scheme | XIR**.
 
@@ -16,7 +18,9 @@ Requires JDK 21 and network access to Gradle and JetBrains repositories.
 ./gradlew test buildPlugin
 ```
 
-Install the ZIP from `build/distributions/` using **Settings | Plugins | Install Plugin from Disk**. To launch a development IDE:
+Install `build/distributions/xir-flowdigger.zip` using **Settings | Plugins | Install Plugin from Disk**. If the previous plugin with ID `org.flowdigger.xir` is installed, uninstall it before installing this version: the new ID is `xir-flowdigger`, so IntelliJ treats it as a different plugin.
+
+To launch a development IDE:
 
 ```shell
 ./gradlew runIde
