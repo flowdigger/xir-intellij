@@ -38,13 +38,13 @@ public final class XirColorSettingsPage implements ColorSettingsPage {
     }
     @Override public @NotNull String getDemoText() {
         return """
-                (<tag>.</tag>
-                  (<pi>?</pi> <pi>xml-stylesheet</pi> {<attr>href</attr> <value>"style.xsl"</value>})
-                  <comment>(! "Example document")</comment>
-                  (<ns>book</ns>:<tag>catalog</tag> {<attr>xmlns:book</attr> <value>"urn:books"</value>}
-                    (<tag>book</tag> {<attr>id</attr> <value>"b1"</value>} "XML")
-                    {<key>name</key> "XIR"}
-                    ["one" "two"]))
+                (<pi>?xir</pi> <attr>version</attr>=<value>1</value>)
+                (<pi>?xml-stylesheet</pi> "href='style.xsl'")
+                <comment>(! "Example document")</comment>
+                (<ns>book:</ns><tag>catalog</tag> <attr>xmlns:book</attr>=<value>urn:books</value>
+                  (<tag>book</tag> <attr>id</attr>=<value>b1</value> "XML")
+                  {<key>name</key>=XIR}
+                  ["one" "two"])
                 """;
     }
 }
