@@ -1,0 +1,11 @@
+(root
+  xmlns=http://www.w3.org/1999/xhtml
+  xmlns:rdf=http://www.w3.org/1999/02/22-rdf-syntax-ns#
+  xmlns:m=http://www.w3.org/1998/Math/MathML
+  (rdf:Description rdf:about=urn:formula:rwa)
+  (p calculation of risk-weighted assets)
+  (m:math
+    (m:apply
+      (m:times)
+        (m:ci exposure)
+        (m:ci riskWeight))))

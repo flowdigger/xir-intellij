@@ -16,7 +16,8 @@ public final class XirAnnotator implements Annotator {
         ASTNode node = element.getNode();
         if (node == null) return;
         IElementType type = node.getElementType();
-        if (type == XirTypes.COMMENT) {
+        if (type == XirTypes.COMMENT_TOKEN || type == XirTypes.INVALID_COMMENT
+                || type == XirTypes.UNTERMINATED_COMMENT) {
             color(holder, element.getTextRange(), XirSyntaxHighlighter.COMMENT);
             return;
         }
@@ -24,8 +25,11 @@ public final class XirAnnotator implements Annotator {
         if (type == XirTypes.TAG_NAME) key = XirSyntaxHighlighter.TAG;
         else if (type == XirTypes.ATTRIBUTE_NAME) key = XirSyntaxHighlighter.ATTRIBUTE;
         else if (type == XirTypes.ATTRIBUTE_VALUE) key = XirSyntaxHighlighter.VALUE;
+        else if (type == XirTypes.BARE_VALUE) key = XirSyntaxHighlighter.ATOM;
         else if (type == XirTypes.MAP_KEY) key = XirSyntaxHighlighter.MAP_KEY;
-        else if (type == XirTypes.PI_TARGET) key = XirSyntaxHighlighter.PI;
+        else if (type == XirTypes.PI_TARGET || type == XirTypes.PI_TOKEN || type == XirTypes.INVALID_PI
+                || type == XirTypes.INVALID_PI_TARGET
+                || type == XirTypes.UNTERMINATED_PI) key = XirSyntaxHighlighter.PI;
         if (key == null) return;
         if (insideComment(node)) return;
         TextRange range = element.getTextRange();

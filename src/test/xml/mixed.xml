@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<root>
+    <el>one <bold>two</bold> three
+    </el>
+    <el>one <bold>two</bold> three
+    </el>
+    <el>one <bold>two</bold> three
+    </el>
+</root>

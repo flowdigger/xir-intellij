@@ -20,6 +20,7 @@ public class XirPackagingTest extends TestCase {
         assertTrue(archive.isFile());
 
         byte[] descriptor = null;
+        boolean runtimeLicense = false;
         try (ZipFile zip = new ZipFile(archive)) {
             var entries = zip.entries();
             while (entries.hasMoreElements()) {
@@ -32,11 +33,13 @@ public class XirPackagingTest extends TestCase {
                             assertNull("Multiple plugin descriptors", descriptor);
                             descriptor = jar.readAllBytes();
                         }
+                        if ("META-INF/XIR-SAX-LICENSE".equals(jarEntry.getName())) runtimeLicense = true;
                     }
                 }
             }
         }
         assertNotNull("Missing packaged plugin descriptor", descriptor);
+        assertTrue("Missing XIR runtime license", runtimeLicense);
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true);
         factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
@@ -49,6 +52,7 @@ public class XirPackagingTest extends TestCase {
         Element fileType = (Element) plugin.getElementsByTagName("fileType").item(0);
         assertEquals("xir", fileType.getAttribute("extensions"));
         assertEquals("*.xir.txt", fileType.getAttribute("patterns"));
+        assertEquals(5, plugin.getElementsByTagName("action").getLength());
     }
 
     private static String text(Element element, String tag) {

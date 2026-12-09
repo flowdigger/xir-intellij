@@ -38,11 +38,12 @@ final class XirSyntaxHighlighter extends SyntaxHighlighterBase {
     @Override
     public TextAttributesKey @NotNull [] getTokenHighlights(IElementType type) {
         if (type == XirTypes.LPAREN || type == XirTypes.RPAREN || type == XirTypes.LBRACE
-                || type == XirTypes.RBRACE || type == XirTypes.LBRACKET || type == XirTypes.RBRACKET) {
+                || type == XirTypes.RBRACE || type == XirTypes.LBRACKET || type == XirTypes.RBRACKET
+                || type == XirTypes.EQUALS) {
             return pack(DELIMITER);
         }
         if (type == XirTypes.STRING || type == XirTypes.UNTERMINATED_STRING) return pack(STRING);
-        if (type == XirTypes.ATOM) return pack(ATOM);
+        if (type == XirTypes.ATOM || type == XirTypes.UNTERMINATED_ESCAPE) return pack(ATOM);
         return TextAttributesKey.EMPTY_ARRAY;
     }
 }

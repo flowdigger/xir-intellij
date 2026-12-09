@@ -3,7 +3,7 @@
     <name>Flowdigger XIR</name>
     <vendor url="https://github.com/flowdigger/xir-intellij">Jurgen Hildebrand</vendor>
     <description><![CDATA[
-        Syntax highlighting and structural diagnostics for XIR files.
+        Syntax highlighting, structural diagnostics, formatting, and XML conversion for XIR 1 files.
         <br/>See <a href="https://github.com/flowdigger/xir-intellij">the project on GitHub</a>.
     ]]></description>
     <depends>com.intellij.modules.platform</depends>
@@ -15,4 +15,15 @@
         <annotator language="XIR" implementationClass="org.flowdigger.xir.intellij.XirAnnotator"/>
         <colorSettingsPage implementation="org.flowdigger.xir.intellij.XirColorSettingsPage"/>
     </extensions>
+    <actions>
+        <group id="org.flowdigger.xir.Tools" text="XIR" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="org.flowdigger.xir.Beautify" class="org.flowdigger.xir.intellij.XirActions$Beautify" text="Beautify XIR"/>
+            <action id="org.flowdigger.xir.Compact" class="org.flowdigger.xir.intellij.XirActions$Compact" text="Compact XIR"/>
+            <separator/>
+            <action id="org.flowdigger.xir.XmlToXir" class="org.flowdigger.xir.intellij.XirActions$XmlToXir" text="Convert XML to XIR"/>
+            <action id="org.flowdigger.xir.XirToXml" class="org.flowdigger.xir.intellij.XirActions$XirToXml" text="Convert XIR to XML"/>
+            <action id="org.flowdigger.xir.SaveOutput" class="org.flowdigger.xir.intellij.XirActions$SaveOutput" text="Save Converted Output..."/>
+        </group>
+    </actions>
 </idea-plugin>

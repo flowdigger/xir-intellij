@@ -1,0 +1,6 @@
+(?xir version=1)
+(system id=VORTEX type=application
+  (procedure id=LOAD_RISK language=PLSQL
+    (reads ref=POSITION_STAGE)
+    (reads ref=PRODUCT)
+    (writes ref=POSITION)))

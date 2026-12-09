@@ -1,0 +1,6 @@
+(?xir version=1)
+(root
+ (el "one "(bold "two")" three")
+ (el "one " (bold "two") " three")
+ (el one (bold two) three)
+)
